@@ -4,6 +4,29 @@ A dependency-free, Ruby-first generative SVG design language.
 
 A **motif** describes a creature's visual grammar, while **styles** modify the geometry for the original's irregular, hand-drawn character. A **colony** creates related creatures at varying scales and orientations.
 
+## Install
+
+```ruby
+# Gemfile
+gem "abstract_motifs", git: "https://github.com/meleneth/abstract_motifs.git"
+```
+
+```ruby
+require "abstract_motifs"
+scene = Ornament.canvas(200, 200, seed: 42) do
+  palette ink: "#272438"
+  motif :dot do
+    center radius: 18, color: :ink
+  end
+  stamp :dot, at: [100, 100]
+end
+puts scene.svg
+```
+
+`examples/organism.rb` is the original hero composition as a standalone
+DSL expression returning a canvas rather than writing files. It is suitable
+for embedding in Crucible or another Ruby host.
+
 ## Run
 
 Requires Ruby and the standard library only.
